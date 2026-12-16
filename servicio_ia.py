@@ -14,7 +14,7 @@ def _generar_texto_gemini(prompt):
 
     from google import genai
     cliente = genai.Client(api_key=clave)
-    modelo = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+    modelo = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
     respuesta = cliente.models.generate_content(model=modelo, contents=prompt)
     texto = getattr(respuesta, "text", None)
     if not texto or not texto.strip():
